@@ -258,10 +258,11 @@ webrtc = { git = "https://github.com/rustdesk-org/webrtc", rev = "49c89bd8d30e6e
 webrtc-util = { git = "https://github.com/rustdesk-org/webrtc", rev = "49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63" }
 webrtc-sctp = { git = "https://github.com/rustdesk-org/webrtc", rev = "49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63" }
 
+# CONTAD 2026-12: metadados do executável trocados para CONTAD Desk (AGPL-3.0, seção 5a)
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-FileDescription = "RustDesk Remote Desktop"
+LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd.; modificações © 2026 CONTAD. AGPL-3.0"
+ProductName = "CONTAD Desk"
+FileDescription = "CONTAD Desk - acesso remoto (baseado no RustDesk, AGPL-3.0)"
 OriginalFilename = "rustdesk.exe"
 
 [target.'cfg(target_os="windows")'.build-dependencies]

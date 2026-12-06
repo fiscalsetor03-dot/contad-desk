@@ -1,0 +1,30 @@
+# CONTAD Desk: gera o .exe do Windows (x64) pelo workflow oficial da RustDesk, já com servidor e marca CONTAD.
+# Rodar: Actions > "CONTAD Desk - build" > Run workflow (escolha a variante e a tag). Uma variante por execução,
+# porque o workflow oficial usa nomes fixos de artefato (duas chamadas na mesma execução colidiriam).
+# Segredos do repositório: CONTAD_SERVIDOR e CONTAD_CHAVE_PUB (pública). Opcional: assinatura de código (ver PLANO.md).
+name: CONTAD Desk - build
+
+on:
+  workflow_dispatch:
+    inputs:
+      variante:
+        description: "cliente (suporte rápido) ou equipe (técnicos)"
+        type: choice
+        options: [cliente, equipe]
+        default: cliente
+      tag:
+        description: "tag da release no fork (ex.: contad-1.5.3-1)"
+        type: string
+        default: contad-nightly
+
+jobs:
+  build:
+    permissions:
+      contents: write   # o passo Publish Release cria a release/tag no fork
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag }}
+      publish-update-metadata: false
+      contad-variant: ${{ inputs.variante }}

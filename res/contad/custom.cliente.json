@@ -1,0 +1,29 @@
+{
+  "app-name": "ContadDesk",
+  "conn-type": "incoming",
+  "disable-settings": "Y",
+  "disable-ab": "Y",
+  "disable-account": "Y",
+  "override-settings": {
+    "custom-rendezvous-server": "__CONTAD_SERVIDOR__",
+    "relay-server": "__CONTAD_SERVIDOR__",
+    "key": "__CONTAD_CHAVE_PUB__",
+    "api-server": "",
+    "verification-method": "use-temporary-password",
+    "approve-mode": "password",
+    "temporary-password-length": "8",
+    "allow-numeric-one-time-password": "Y",
+    "enable-record-session": "N",
+    "allow-auto-record-incoming": "N",
+    "allow-auto-update": "N",
+    "enable-check-update": "N",
+    "enable-lan-discovery": "N",
+    "direct-server": "N",
+    "allow-remote-config-modification": "N",
+    "allow-hostname-as-id": "N",
+    "enable-tunnel": "N",
+    "enable-remote-restart": "N",
+    "allow-auto-disconnect": "Y",
+    "auto-disconnect-timeout": "15"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "app-name": "ContadDesk",
+  "conn-type": "outgoing",
+  "disable-settings": "Y",
+  "disable-ab": "Y",
+  "disable-account": "Y",
+  "override-settings": {
+    "custom-rendezvous-server": "__CONTAD_SERVIDOR__",
+    "relay-server": "__CONTAD_SERVIDOR__",
+    "key": "__CONTAD_CHAVE_PUB__",
+    "api-server": "",
+    "allow-auto-update": "N",
+    "enable-check-update": "N",
+    "enable-lan-discovery": "N",
+    "enable-record-session": "N"
+  },
+  "default-settings": {
+    "view-only": "Y"
+  }
+}

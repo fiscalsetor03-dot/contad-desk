@@ -2507,6 +2507,10 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // CONTAD 2026-12: configuração embutida do CONTAD Desk (res/contad/custom.json, gerado por res/contad/aplicar.sh).
+    // Substitui o custom.txt assinado pela RustDesk (recurso do gerador Pro), que não usamos.
+    load_contad_embedded_config();
+    return; // o resto (custom.txt externo) fica sem uso: aviso de código inalcançável é esperado
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2618,11 +2622,25 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to dec custom client config");
         return;
     };
+    apply_custom_client_data(&data);
+}
+
+// CONTAD 2026-12: configuração embutida no binário; sem ela válida o programa não abre
+// (nunca cai nos servidores/padrões da RustDesk).
+fn load_contad_embedded_config() {
+    if !apply_custom_client_data(include_str!("../res/contad/custom.json").as_bytes()) {
+        log::error!("CONTAD Desk: configuração embutida inválida");
+        std::process::exit(1);
+    }
+}
+
+// CONTAD 2026-12: parte de read_custom_client separada para servir também à configuração embutida.
+fn apply_custom_client_data(data: &[u8]) -> bool {
     let Ok(mut data) =
-        serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
+        serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(data)
     else {
         log::error!("Failed to parse custom client config");
-        return;
+        return false;
     };
 
     if let Some(app_name) = data.remove("app-name") {
@@ -2675,6 +2693,7 @@ pub fn read_custom_client(config: &str) {
                 .insert(k, v.to_owned());
         };
     }
+    true
 }
 
 #[inline]

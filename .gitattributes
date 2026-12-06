@@ -1,1 +1,3 @@
 * text=auto
+# CONTAD 2026-12: scripts de build sempre com LF (o runner Windows faria CRLF e o bash falharia)
+*.sh text eol=lf

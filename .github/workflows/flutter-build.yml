@@ -579,7 +579,7 @@ jobs:
         run: |
           cd SignOutput
           for f in rustdesk-*; do [ -e "$f" ] && mv "$f" "${f/rustdesk-/contad-desk-${{ inputs.contad-variant }}-}"; done
-          sha256sum contad-desk-* > SHA256SUMS-${{ inputs.contad-variant }}.txt
+          sha256sum contad-desk-*.exe > SHA256SUMS-${{ inputs.contad-variant }}.txt
           cat SHA256SUMS-${{ inputs.contad-variant }}.txt
 
       - name: Publish Release
@@ -591,7 +591,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           fail_on_unmatched_files: true
           files: |
-            ./SignOutput/contad-desk-*
+            ./SignOutput/contad-desk-*.exe
             ./SignOutput/SHA256SUMS-*.txt
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.

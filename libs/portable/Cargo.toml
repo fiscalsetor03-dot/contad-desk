@@ -26,11 +26,12 @@ windows = { version = "0.61", features = [
 ] }
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
+# CONTAD 2026-12: metadados do executável trocados para CONTAD Desk (AGPL-3.0, seção 5a)
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-OriginalFilename = "rustdesk.exe"
-FileDescription = "RustDesk Remote Desktop"
+LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd.; modificações © 2026 CONTAD. AGPL-3.0"
+ProductName = "CONTAD Desk"
+OriginalFilename = "contad-desk.exe"
+FileDescription = "CONTAD Desk - acesso remoto (baseado no RustDesk, AGPL-3.0)"
 #ProductVersion = ""
 
 [target.'cfg(target_os="windows")'.build-dependencies]

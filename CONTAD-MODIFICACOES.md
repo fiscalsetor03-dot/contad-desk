@@ -13,3 +13,5 @@ Licença: GNU Affero General Public License v3.0 (arquivo LICENCE, inalterado). 
 
 ## Código-fonte
 O código-fonte completo de cada versão distribuída fica nesta página, na tag com o mesmo nome do instalador (ex.: `contad-1.5.3-1`).
+- `.github/workflows/flutter-build.yml`: etapas de assinatura pelo SignPath Foundation (arquivos internos antes do empacotamento e o executável final). Ficam desligadas enquanto não existirem a variável `SIGNPATH_ORGANIZATION_ID` e o segredo `SIGNPATH_API_TOKEN`. Regras em `.signpath/artifact-configurations/`.
+- `README.md` (inglês e português), `CODE_SIGNING_POLICY.md`, `PRIVACY.md` (novos). O README original da RustDesk foi renomeado para `README-RUSTDESK.md`. A licença (`LICENCE`) não mudou.

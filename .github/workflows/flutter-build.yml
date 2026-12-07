@@ -424,6 +424,30 @@ jobs:
           pip3 install requests argparse
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
 
+      # CONTAD: assinatura pelo SignPath Foundation; desligada enquanto a variável SIGNPATH_ORGANIZATION_ID não existir
+      - name: CONTAD Desk - enviar arquivos internos para assinatura (SignPath)
+        id: contad_sp_arquivos
+        if: env.UPLOAD_ARTIFACT == 'true' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: contad-desk-para-assinar-arquivos-windows-${{ inputs.contad-variant }}
+          path: rustdesk
+          if-no-files-found: error
+
+      - name: CONTAD Desk - assinar arquivos internos (SignPath, aprovação manual)
+        if: env.UPLOAD_ARTIFACT == 'true' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627 # v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: arquivos-windows
+          github-artifact-id: ${{ steps.contad_sp_arquivos.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: rustdesk
+
       - name: Verify Windows Flutter version
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true'
         shell: powershell
@@ -572,6 +596,30 @@ jobs:
           name: windows-flutter-${{ matrix.job.arch }}-msi
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
           if-no-files-found: error
+
+      # CONTAD: assinatura pelo SignPath Foundation; desligada enquanto a variável SIGNPATH_ORGANIZATION_ID não existir
+      - name: CONTAD Desk - enviar instalador para assinatura (SignPath)
+        id: contad_sp_instalador
+        if: env.UPLOAD_ARTIFACT == 'true' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: contad-desk-para-assinar-instalador-windows-${{ inputs.contad-variant }}
+          path: SignOutput/rustdesk-*.exe
+          if-no-files-found: error
+
+      - name: CONTAD Desk - assinar instalador (SignPath, aprovação manual)
+        if: env.UPLOAD_ARTIFACT == 'true' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627 # v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          artifact-configuration-slug: instalador-windows
+          github-artifact-id: ${{ steps.contad_sp_instalador.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: SignOutput
 
       - name: CONTAD Desk - nome final e SHA-256
         if: env.UPLOAD_ARTIFACT == 'true'

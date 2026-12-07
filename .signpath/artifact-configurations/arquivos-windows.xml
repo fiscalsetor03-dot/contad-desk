@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CONTAD Desk: binaries built by this repository's CI (folder ./rustdesk before packing).
+     Not signed on purpose: flutter_windows.dll (prebuilt Flutter engine, upstream OSS) and the two
+     drivers already signed by Microsoft (RustDeskPrinterDriverRenderFilter.dll, usbmmIdd.dll). -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" default-value="1.5.3+71" />
+  </parameters>
+  <zip-file>
+    <pe-file path="rustdesk.exe" product-name="CONTAD Desk" product-version="${version}">
+      <authenticode-sign/>
+    </pe-file>
+    <pe-file-set>
+      <include path="librustdesk.dll"/>
+      <include path="dylib_virtual_display.dll"/>
+      <include path="printer_driver_adapter.dll"/>
+      <include path="WindowInjection.dll"/>
+      <include path="desktop_drop_plugin.dll"/>
+      <include path="desktop_multi_window_plugin.dll"/>
+      <include path="file_selector_windows_plugin.dll"/>
+      <include path="flutter_custom_cursor_plugin.dll"/>
+      <include path="flutter_gpu_texture_renderer_plugin.dll"/>
+      <include path="screen_retriever_plugin.dll"/>
+      <include path="texture_rgba_renderer_plugin.dll"/>
+      <include path="uni_links_desktop_plugin.dll"/>
+      <include path="url_launcher_windows_plugin.dll"/>
+      <include path="window_manager_plugin.dll"/>
+      <include path="window_size_plugin.dll"/>
+      <for-each>
+        <authenticode-sign/>
+      </for-each>
+    </pe-file-set>
+  </zip-file>
+</artifact-configuration>
